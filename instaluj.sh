@@ -97,6 +97,7 @@ Hotovo. Balík je nainstalovaný a bude se sám aktualizovat.
 
   /oponentura    před stavbou: prověří nápad nebo docs/PRD.md
   /codex-review  před merge: jedno kolo review, opravy, verdikt
+  /knowledge     po opravě navrhne prevenci, s argumentem audit prověří návody
   /konec         na konci session: uloží práci a „kde jsme skončili“
   /pokracuj      na začátku další session: naváže prvním krokem
   /pruvodce      vysvětlí postup a připraví strukturu projektu

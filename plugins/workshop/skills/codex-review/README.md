@@ -9,7 +9,7 @@ Proti původnímu `codex-merge-review` má navíc pojistky, aby se review neopak
 - **zamítnuté nálezy** se zapisují do `docs/review.md` a příští review je nevznese, dokud se kód na daném místě nezmění,
 - **nálezy mimo diff** jdou do `todo.md`, ne do PR,
 - **strop:** 10 nálezů, z toho nejvýš 5 drobných, každý se scénářem selhání a jistotou,
-- **třída chyby, která se vrací,** se stane pravidlem v `CLAUDE.md` nebo v lintu.
+- **třída chyby, která se vrací,** je příležitost navrhnout test, lint nebo pokyn. Když je třeba rozhodnout, kam s ním, Claude připomene [`/knowledge`](../knowledge/).
 
 Potřebuje [Codex CLI](https://github.com/openai/codex) a `gh`.
 

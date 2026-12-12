@@ -20,7 +20,7 @@ Odpovídej česky. **Cíl je rozhodnout, jestli změna může bezpečně do prod
 | drobnosti s nízkou jistotou | každý nález má scénář selhání a jistotu; bez scénáře se nehlásí |
 | dlouhý seznam, ve kterém se ztratí podstatné | nejvýš 10 nálezů, z toho nejvýš 5 drobných, seřazeno podle závažnosti |
 | opravy se znovu reviewují | po opravách stačí zelené testy; velkou opravu skill nedělá, zapíše ji jako úkol |
-| stejná třída chyby se vrací review po review | podruhé nalezená třída chyby → návrh pravidla do `CLAUDE.md` → `# Pravidla` nebo do lintu |
+| stejná třída chyby se vrací review po review | při opakované chybě navrhni nejjednodušší prevenci |
 
 ## 1. Co se kontroluje
 
@@ -114,7 +114,7 @@ Datum vyrob `date +%F` a hash `git rev-parse --short HEAD`, obojí příkazem:
 
 Do `docs/todo.md` patří drobné nálezy odložené jako úkol a vady mimo rozsah.
 
-**Opakující se třída chyby:** stejný typ nálezu se objevil už v dřívějším review (podle `docs/review.md` nebo historie PR)? Navrhni uživateli obecné pravidlo do `CLAUDE.md` → `# Pravidla` nebo pravidlo do lintu. Chybu pak chytí nástroj nebo ji Claude nezavede, místo aby ji hledal reviewer.
+**Opakující se třída chyby:** stejný typ nálezu se objevil už v dřívějším review (podle `docs/review.md` nebo historie PR)? U doloženého opakování uveď oba výskyty a navrhni nejjednodušší prevenci (test, lint, postup nebo pravidlo). Pokud dosud chybí a uživatel má co rozhodnout, ve verdiktu jednou připomeň `/knowledge` s konkrétním důvodem. Nespouštěj ho sám.
 
 ## 7. Verdikt
 

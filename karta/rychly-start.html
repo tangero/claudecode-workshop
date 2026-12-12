@@ -27,7 +27,7 @@
   .install { text-align: right; font-size: 8pt; color: var(--muted); }
   .install .cmd { display: inline-block; margin-top: 0.8mm; font-family: "SF Mono", Menlo, monospace; white-space: nowrap; background: var(--ink); color: #fff; padding: 1.2mm 2.5mm; border-radius: 4px; font-size: 7.6pt; }
 
-  h2 { font-size: 9.5pt; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); margin: 3.2mm 0 1.6mm; }
+  h2 { font-size: 9.5pt; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); margin: 2.6mm 0 1.4mm; }
 
   /* cyklus */
   .flow { display: flex; align-items: stretch; gap: 0; }
@@ -40,7 +40,7 @@
 
   /* karty příkazů */
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4mm; }
-  .card { border: 1px solid var(--line); border-top: 4px solid var(--c); border-radius: 6px; padding: 2mm 2.6mm 2.2mm; }
+  .card { border: 1px solid var(--line); border-top: 4px solid var(--c); border-radius: 6px; padding: 1.6mm 2.6mm 1.8mm; }
   .card h3 { font-family: "SF Mono", Menlo, monospace; font-size: 11.5pt; color: var(--c); }
   .card .tag { font-size: 8pt; color: var(--muted); margin-bottom: 1.2mm; }
   .card dl { display: grid; grid-template-columns: 17mm 1fr; row-gap: 0.7mm; column-gap: 2mm; }
@@ -71,7 +71,7 @@
 <header>
   <div>
     <h1>Rychlý start <span>· Claude Code</span></h1>
-    <div class="sub">Pět příkazů pro práci, která se neztratí mezi sessions. Kdy co použít a jak.</div>
+    <div class="sub">Šest příkazů pro práci napříč sessions.</div>
   </div>
   <div class="install">Instalace v Claude Code (jednou):<br><span class="cmd">/plugin marketplace add tangero/claudecode-workshop</span><br><span class="cmd">/plugin install workshop@claudecode-workshop</span><br>pak <b>/pruvodce</b> · aktualizuje se samo</div>
 </header>
@@ -145,6 +145,10 @@
   </div>
 </div>
 
+<div class="tip" style="border-left:3px solid var(--c1);font-size:8.3pt">
+  <b><code>/knowledge</code></b> po opravě navrhne, jak chybě předejít. <b><code>/knowledge audit</code></b> prověří návody. Tip po úpravě nasazení nebo databáze.
+</div>
+
 <h2>Běží samo</h2>
 <div class="auto">
   <div class="box">
@@ -192,7 +196,7 @@
       <li><b>Co není v souboru, to neexistuje.</b> Konverzace se po /clear nebo kompaktaci ztratí.</li>
       <li><b>Jedna session = jedno téma.</b> Nové téma nebo plný kontext? <code>/konec</code> → <code>/clear</code> → <code>/pokracuj</code>.</li>
       <li><b>Nejdřív oponentura, pak kód.</b> Přepsat odstavec je levnější než přepsat aplikaci.</li>
-      <li><b>Review jednou, pořádně.</b> Drobnosti se nehlásí, opakované nálezy se stanou pravidlem v <code>CLAUDE.md</code>.</li>
+      <li><b>Review jednou, pořádně.</b> U opakované chyby zvažte nejprve test nebo lint.</li>
       <li><b>Ztracený?</b> <code>/pruvodce</code> vysvětlí postup a připraví strukturu projektu.</li>
     </ol>
   </div>
@@ -200,7 +204,7 @@
 
 <footer>
   <span>Claude Code workshop · Patrick Zandl</span>
-  <span>/pruvodce · /oponentura · /codex-review · /konec · /pokracuj</span>
+  <span>/pruvodce · /oponentura · /codex-review · /knowledge · /konec · /pokracuj</span>
 </footer>
 
 </body>

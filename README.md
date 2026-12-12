@@ -1,6 +1,6 @@
 # Claude Code workshop
 
-Pět příkazů pro Claude Code, se kterými se práce neztrácí mezi sessions a nápady se prověří dřív, než se začnou stavět.
+Šest příkazů pro Claude Code, se kterými se práce neztrácí mezi sessions a nápady se prověří dřív, než se začnou stavět.
 
 ```
 nápad / PRD ──/oponentura──► stavba ──/codex-review──► merge
@@ -44,10 +44,13 @@ Ručně: `claude plugin marketplace update claudecode-workshop`.
 | [`/pruvodce`](plugins/workshop/skills/pruvodce/) | po instalaci, nebo kdykoli nevíte jak dál | kostru `CLAUDE.md` a `docs/`, jen se souhlasem |
 | [`/oponentura`](plugins/workshop/skills/oponentura/) | před stavbou, nad PRD nebo myšlenkou | úpravy PRD, `decisions.md` (i zamítnuté námitky), otevřené otázky s testem v `todo.md` |
 | [`/codex-review`](plugins/workshop/skills/codex-review/) | před merge větve nebo PR | opravy na větvi, `docs/review.md` se zamítnutými nálezy, odložené věci v `todo.md` |
+| [`/knowledge`](plugins/workshop/skills/knowledge/) | po poučné opravě nebo při návratu k projektu (`/knowledge audit`) | nejvýš tři návrhy, změny dokumentace jen po výběru |
 | [`/konec`](plugins/workshop/skills/konec/) | na konci každé session | `## Kde jsme skončili` v `todo.md` + všechno rozhodnuté na svém místě |
 | [`/pokracuj`](plugins/workshop/skills/pokracuj/) | po `/clear` nebo druhý den | nic, jen ověří předávku a začne prvním krokem |
 
-Všechny pracují nad stejnou strukturou projektu (`CLAUDE.md`, `docs/PRD.md`, `PLAN.md`, `todo.md`, `decisions.md`, `gotchas.md`…) a stejně třídí nálezy:
+Příkaz `/knowledge` je volitelný. Při opakované chybě navrhne, jestli pomůže test, oprava návodu nebo pravidlo pro agenta. Funguje i bez složky `docs/`. Pokud stejné jméno používá jiný skill, zadejte `/workshop:knowledge`.
+
+V projektech s `CLAUDE.md` a `docs/` sdílejí příkazy záznamy o rozhodnutích a záludnostech. Při review používáme toto rozdělení nálezů:
 
 - **vada:** opravit,
 - **k rozhodnutí:** zeptat se, po jedné,
@@ -60,12 +63,14 @@ Všechny pracují nad stejnou strukturou projektu (`CLAUDE.md`, `docs/PRD.md`, `
 |---|---|
 | [statusline](plugins/workshop/statusline/) | model, adresář, větev, PR, zaplnění kontextu, cena podle API, limity předplatného |
 | [hlídač kontextu](plugins/workshop/hooks/) | při plném kontextu navrhne `/konec` → `/clear` → `/pokracuj` |
+| [připomenutí /knowledge](plugins/workshop/hooks/README.md#kdy-se-ozve-knowledge) | při vybraných úpravách nasazení nebo databáze jednou za session nabídne audit návodů |
 | [uvítání](plugins/workshop/hooks/) | po instalaci představí balík, po aktualizaci řekne, co je nového |
 | [bez-diffu](plugins/bez-diffu/) | místo diffu po každé úpravě jen řádek `soubor · +12 −3`, celý diff pod **ctrl+o** |
 
 ## Materiály
 
 - [Rychlý start](karta/rychly-start.pdf): jedna strana A4, kdy a jak který příkaz použít.
+- [Cvičení na tři minuty](plugins/workshop/skills/knowledge/README.md#cvičení-na-tři-minuty) – co po opravě uložit a kdy stačí test.
 - [Jak funguje oponentura](karta/oponentura.html): průvodce pro začátečníky.
 
 ## Odinstalace
