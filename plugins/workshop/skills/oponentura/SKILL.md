@@ -131,7 +131,7 @@ Nenabízej obecné volby typu „opravit / přeskočit“.
 
 ## 7. Zápis
 
-Teprve po průchodu zapiš všechno najednou:
+Teprve po průchodu zapiš výsledky najednou. Přečti `${CLAUDE_PLUGIN_ROOT}/references/knowledge-policy.md`. Použij místní ekvivalenty souborů a aktualizuj existující rozhodnutí na jednom místě. Pokud vhodné místo chybí, založ ho jen se souhlasem nebo předej návrh v odpovědi.
 
 | Rozhodnutí | Kam |
 |---|---|
@@ -139,6 +139,8 @@ Teprve po průchodu zapiš všechno najednou:
 | ověřit testem | `docs/todo.md` → `## Otevřené otázky`: předpoklad · test · kritérium zastavení |
 | zamítnuto | `docs/decisions.md` → `## Zamítnuté námitky`: datum · námitka · důvod. Příští oponentura ji nevznese znovu, dokud se předmět v tom místě nezmění |
 | odloženo | `docs/todo.md` s kontextem |
+
+Pokud přijaté rozhodnutí mění postup a odporuje platným instrukcím pro Clauda, ukaž obě místa a před závěrem můžeš nabídnout `/knowledge audit <téma>`. U samotného nápadu nebo zamítnuté varianty tip vynech. Rozhodnutí do `CLAUDE.md` nekopíruj.
 
 Datum vyrob `date +%F`. Na konci napiš jednu větu:
 

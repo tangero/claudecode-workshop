@@ -9,11 +9,11 @@ from pathlib import Path
 
 def duvod(cesta):
     if cesta.name in {"wrangler.toml", "wrangler.json", "wrangler.jsonc", "vercel.json"}:
-        return "Změnila se konfigurace nasazení. Platí ještě návod k nasazení?"
+        return "nasazení", "Změnila se konfigurace nasazení. Platí ještě návod k nasazení?"
     if cesta.name == "schema.prisma" or (
         cesta.suffix == ".sql" and "migrations" in cesta.parts
     ):
-        return "Změnilo se schéma nebo migrace. Platí ještě návod k přípravě databáze?"
+        return "databáze", "Změnilo se schéma nebo migrace. Platí ještě návod k přípravě databáze?"
     return None
 
 
@@ -30,9 +30,10 @@ def upozorneni(udalost, stav):
     cesta = vstup.get("file_path") if isinstance(vstup, dict) else None
     if not isinstance(cesta, str):
         return None
-    zprava = duvod(Path(cesta))
-    if not zprava:
+    tip = duvod(Path(cesta))
+    if not tip:
         return None
+    tema, zprava = tip
 
     # I při souběžných úpravách připomene příkaz jen první hook.
     stav.mkdir(parents=True, exist_ok=True)
@@ -40,7 +41,17 @@ def upozorneni(udalost, stav):
         (stav / f"{session}.knowledge").touch(exist_ok=False)
     except FileExistsError:
         return None
-    return {"systemMessage": zprava + " Až dokončíte úpravy, zkuste /knowledge audit."}
+    # systemMessage vidí uživatel. Claude potřebuje vědět, že tip už dostal.
+    return {
+        "systemMessage": zprava + " Až dokončíte úpravy, zkuste /knowledge audit.",
+        "hookSpecificOutput": {
+            "hookEventName": "PostToolUse",
+            "additionalContext": (
+                f"Uživatel už dostal tip na /knowledge audit {tema}. "
+                "Tip pro toto téma neopakuj a audit sám nespouštěj."
+            ),
+        },
+    }
 
 
 def main():

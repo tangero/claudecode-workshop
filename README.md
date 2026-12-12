@@ -4,8 +4,10 @@
 
 ```
 nápad / PRD ──/oponentura──► stavba ──/codex-review──► merge
-      ▲                                           │
-      └──── /pokracuj ◄── /clear ◄── /konec ──────┘
+                               │
+                               └─ podle potřeby /knowledge
+
+předávka mezi sezeními     /konec → /clear → /pokracuj
 ```
 
 ## Instalace
@@ -45,14 +47,42 @@ Ručně: `claude plugin marketplace update claudecode-workshop`.
 | [`/oponentura`](plugins/workshop/skills/oponentura/) | před stavbou, nad PRD nebo myšlenkou | úpravy PRD, `decisions.md` (i zamítnuté námitky), otevřené otázky s testem v `todo.md` |
 | [`/codex-review`](plugins/workshop/skills/codex-review/) | před merge větve nebo PR | opravy na větvi, `docs/review.md` se zamítnutými nálezy, odložené věci v `todo.md` |
 | [`/knowledge`](plugins/workshop/skills/knowledge/) | když chcete zlepšit pokyny pro Clauda | nejvýš tři návrhy, změny dokumentace jen po výběru |
-| [`/konec`](plugins/workshop/skills/konec/) | na konci každé session | `## Kde jsme skončili` v `todo.md` + všechno rozhodnuté na svém místě |
+| [`/konec`](plugins/workshop/skills/konec/) | na konci každé session | předávku `## Kde jsme skončili` a aktualizaci důležitých rozhodnutí a záludností |
 | [`/pokracuj`](plugins/workshop/skills/pokracuj/) | po `/clear` nebo druhý den | nic, jen ověří předávku a začne prvním krokem |
 
 **Chcete zlepšit CLAUDE.md?** Začněte [nástroji Anthropicu](plugins/workshop/skills/knowledge/README.md#začněte-nástroji-anthropicu). Volitelný plugin `claude-md-management` nabízí skill `claude-md-improver` pro kontrolu existujících instrukcí a příkaz `/revise-claude-md` pro poučení z aktuální práce. Workshop ho sám neinstaluje.
 
 `/knowledge` pomáhá rozhodnout, co z doporučení v konkrétním projektu změnit. Zkuste `/knowledge status` pro mapu pokynů, `init` pro první návrh, `audit` pro kontrolu nebo `simplify` pro zjednodušení. Při kolizi názvů použijte `/workshop:knowledge`.
 
-V projektech s `CLAUDE.md` a `docs/` sdílejí příkazy záznamy o rozhodnutích a záludnostech. Při review používáme toto rozdělení nálezů:
+## Kdy použít /knowledge a kdy stačí /konec
+
+**Na konci běžné práce stačí `/konec`.** Zkontroluje každý váš požadavek a připraví předávku. `/knowledge` spusťte, když chcete rozhodnout, jak předejít konkrétní chybě nebo zlepšit pokyny. Oba příkazy používají [stejná pravidla pro výběr znalostí](plugins/workshop/references/knowledge-policy.md).
+
+Příklad z kurzu. Claude podruhé upravil lekci ve špatné větvi. `/knowledge` pomůže vybrat, jestli opravit návod, nebo kontrolovat větev skriptem. Pokud už kontrola funguje, `/konec` nebude přidávat do `CLAUDE.md` další zákaz. Když jste vytvoření kontroly teprve dohodli, předá ji jako nedokončený úkol. Odmítnutý návrh ani odstraněnou duplicitu nevrací.
+
+| Co chceme uchovat | Kde to najde příští session |
+|---|---|
+| Rozdělanou práci, první krok a otázky | `docs/todo.md` → `## Kde jsme skončili` a otevřené úkoly |
+| Proč jsme zvolili určitou variantu | `docs/decisions.md` nebo stávající záznam rozhodnutí |
+| Těžko odhalitelnou záludnost a řešení | `docs/gotchas.md` nebo příslušný návod |
+| Pokyn jen pro část projektu | Místní instrukce nebo pravidlo s `paths` |
+| Co Claude potřebuje téměř vždy | Krátký pokyn či odkaz ve společném vstupu do projektu |
+
+**Původní soubory zůstávají.** Nic se nemusí převádět. Na malém projektu stačí stávající pokyny a jedno dohodnuté místo pro předávku. Pokud zatím žádné nemáte, `/konec` nabídne jeho založení. Při předání jen v chatu se po `/clear` k předávce nedostanete.
+
+### Kdy vám workshop nabídne pomoc
+
+| Odkud tip přijde | Příklad důvodu | Co můžete spustit |
+|---|---|---|
+| `/pruvodce` | Chybějí společné pokyny nebo není jasné, které se načítají | `/knowledge init` nebo `/knowledge status` |
+| `/oponentura` | Přijaté rozhodnutí odporuje pokynům pro nasazení | `/knowledge audit nasazení` |
+| `/codex-review` | Stejná chyba ve dvou review a stále chybí prevence | `/knowledge prázdný export` |
+| `/konec` | Stejný postup se udržuje na několika místech | `/knowledge simplify nasazení` |
+| `/pokracuj` | Ověření odloženého tipu nebo nových změn potvrdilo rozpor s návodem | `/knowledge audit README.md` |
+
+Každý příkaz může nabídnout nejvýš jeden konkrétní tip na `/knowledge`. Při plném kontextu dá `/konec` přednost předávce a případný tip uloží na příště. `/pokracuj` ho před připomenutím ověří. Tip neblokuje první krok a audit spouštíte sami. Příkazy rozpoznají dřívější volbu z dostupné konverzace a souborů. Samostatnou historii doporučení nevedou.
+
+### Jak třídíme nálezy při review
 
 - **vada:** opravit,
 - **k rozhodnutí:** zeptat se, po jedné,

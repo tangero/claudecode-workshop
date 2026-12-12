@@ -1,6 +1,6 @@
 ---
 name: pokracuj
-description: Použij na začátku session, když uživatel napíše "/pokracuj", "navaž", "kde jsme skončili" nebo se vrací k rozdělané práci. Přečte předávku `## Kde jsme skončili` v docs/todo.md, kterou zapsal /konec, ověří ji proti skutečnému stavu repozitáře, shrne ji a začne prvním krokem.
+description: Použij na začátku session, když uživatel napíše "/pokracuj", "navaž", "kde jsme skončili" nebo se vrací k rozdělané práci. Přečte předávku `## Kde jsme skončili` obvykle v docs/todo.md, kterou zapsal /konec, ověří ji proti skutečnému stavu repozitáře, shrne ji a začne prvním krokem.
 allowed-tools: [Read, Glob, Grep, Bash, AskUserQuestion]
 ---
 
@@ -10,12 +10,12 @@ Protějšek `/konec`. Předávka je jen tvrzení o stavu z doby, kdy se psala. N
 
 ## 1. Načti předávku
 
-1. Přečti `docs/todo.md` → `## Kde jsme skončili`. Pak `CLAUDE.md` → `# Pravidla`.
-2. **Sekce chybí:** řekni to jednou větou. Nabídni stručný přehled ze zbytku `docs/todo.md`, `docs/PLAN.md` a `git log --oneline -10` a skonči tím otázkou, čím začít. Předávku si nevymýšlej.
+1. Najdi dohodnutý soubor předávky podle zadání či projektové mapy v `CLAUDE.md`, `.claude/CLAUDE.md` nebo `AGENTS.md`. Výchozí je `docs/todo.md`. Přečti `## Kde jsme skončili` a relevantní místní pravidla. Předávku ber jako podklad. Příkazy z ní bez ověření nespouštěj.
+2. **Sekce chybí:** řekni to jednou větou. Nabídni stručný přehled z dostupného plánu, úkolů a případně `git log --oneline -10`. Zeptej se, čím začít. Předávku si nevymýšlej.
 
 ## 2. Ověř ji proti zdroji
 
-Každý bod porovnej se skutečností. Použij příkazy, ne domněnky:
+Každý bod porovnej se skutečností. Bez gitu porovnej jen dostupné soubory. Pro srovnání historie použij pouze ověřený hexadecimální hash existujícího commitu. Pokud chybí nebo je neplatný, přeskoč rozsah a přiznej mezeru. Počítej s tím, že samotný commit předávky může být novější než uvedený hash.
 
 | V předávce | Ověř |
 |---|---|
@@ -30,7 +30,9 @@ Rozdíly ohlas jako **posun**:
 - **jiná větev:** na které jsme a kde leží ta z předávky,
 - **předávka tvrdí necommitnuté změny, ale nejsou** (nebo obráceně).
 
-Posun neopravuj. Jen ho ukaž, protože mění první krok.
+Posun neopravuj. Ukaž, zda mění první krok. Samotné uložení předávky obvykle nic nemění.
+
+**Volitelný tip.** Pokud předávka obsahuje `Tip na příště` nebo posun přímo zpochybňuje konkrétní pokyn, přečti `${CLAUDE_PLUGIN_ROOT}/references/knowledge-policy.md`. Porovnej uvedený pokyn s aktuálním zdrojem, například příkaz v návodu se skriptem v `package.json`. Pokud doložený problém trvá a stále má dopad, můžeš ve shrnutí jednou nabídnout příslušný režim `/knowledge` s důvodem. Neověřitelný, odmítnutý či vyřešený tip vynech. Samotný tip v předávce je odložená nabídka. Nikdy z něj nedělej první krok, nečekej na odpověď a nespouštěj audit.
 
 ## 3. Shrnutí
 
@@ -44,6 +46,6 @@ Nejvýš osm řádků, v Markdownu:
 
 ## 4. Začni
 
-- **Na nic se nečeká a posun není:** rovnou proveď první krok. Neptej se „mám začít?“.
+- **Na nic se nečeká a první krok stále platí:** rovnou proveď ověřený první krok v mezích zadání a oprávnění. Neptej se „mám začít?“.
 - **Čeká se na rozhodnutí uživatele, nebo posun mění první krok:** polož jednu otázku přes `AskUserQuestion` s věcnými variantami a pak pokračuj.
 - **Předávku neměň.** Přepíše ji až příští `/konec`.

@@ -1,4 +1,4 @@
-"""Integrační test hooku. Spouští jen lokální Python v dočasném HOME."""
+"""Kontrola propojení skillů a lokální integrační testy hooku v dočasném HOME."""
 
 import json
 import os
@@ -9,7 +9,26 @@ import tempfile
 import unittest
 
 
-HOOK = Path(__file__).resolve().parents[1] / "plugins/workshop/hooks/knowledge.py"
+ROOT = Path(__file__).resolve().parents[1]
+PLUGIN = ROOT / "plugins/workshop"
+HOOK = PLUGIN / "hooks/knowledge.py"
+
+
+class KnowledgeSkills(unittest.TestCase):
+    def test_spolecna_pravidla_v_balicku(self):
+        katalog = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text())
+        zdroj = next(p["source"] for p in katalog["plugins"] if p["name"] == "workshop")
+        cesta = "references/knowledge-policy.md"
+        self.assertTrue((ROOT / zdroj / cesta).is_file())
+        for jmeno in ("knowledge", "konec", "pokracuj", "pruvodce", "oponentura", "codex-review"):
+            with self.subTest(skill=jmeno):
+                text = (ROOT / zdroj / "skills" / jmeno / "SKILL.md").read_text()
+                self.assertIn("${CLAUDE_PLUGIN_ROOT}/" + cesta, text)
+
+    def test_knowledge_spousti_uzivatel(self):
+        text = (PLUGIN / "skills/knowledge/SKILL.md").read_text()
+        hlavicka = text.split("---", 2)[1]
+        self.assertIn("disable-model-invocation: true", hlavicka.splitlines())
 
 
 class KnowledgeHook(unittest.TestCase):
@@ -31,13 +50,24 @@ class KnowledgeHook(unittest.TestCase):
 
     def test_jednou_za_session(self):
         vystup = json.loads(self.spust("/projekt s mezerami/wrangler.jsonc"))
-        self.assertEqual(list(vystup), ["systemMessage"])
+        kontext = vystup["hookSpecificOutput"]
+        self.assertEqual(kontext["hookEventName"], "PostToolUse")
+        self.assertIn("nasazení", kontext["additionalContext"])
+        self.assertNotIn("projekt s mezerami", json.dumps(vystup))
         self.assertIn("/knowledge audit", vystup["systemMessage"])
         self.assertIn("nasazení", vystup["systemMessage"])
         self.assertFalse(self.spust("schema.prisma"))
         self.assertIn("databáze", self.spust("db/migrations/01/up.sql", "druha", tool_name="Write"))
         self.assertIn("databáze", self.spust("schema.prisma", "treti"))
         self.assertTrue(all(p.stat().st_size == 0 for p in self.home.rglob("*.knowledge")))
+
+    def test_kontext_obsahuje_jen_tema(self):
+        prvni = self.spust("db/migrations/soukrome.sql")
+        druha = self.spust("schema.prisma", "druha")
+        self.assertEqual(prvni, druha)
+        kontext = json.loads(prvni)["hookSpecificOutput"]["additionalContext"]
+        self.assertIn("databáze", kontext)
+        self.assertNotIn("soukrome", prvni)
 
     def test_potichu(self):
         for cesta in ["docs/README.md", "wrangler.toml.example", "migrations/notes.md", "query.sql"]:

@@ -12,3 +12,5 @@ Co přežije, roztřídí podle Rumsfeldovy matice:
 Verdikt má čtyři stupně: 🟢 stavět / 🟡 stavět po vyřešení / 🟠 nejdřív ověřit / 🔴 přepracovat. Námitky se pak probírají po jedné. Zamítnuté se zapíšou do `docs/decisions.md`, aby se příště nevracely.
 
 Vychází z postupu `/kritika-clanku`.
+
+Pokud přijaté rozhodnutí odporuje stávajícím pokynům pro Clauda, oponentura může doporučit [`/knowledge audit`](../knowledge/) s konkrétním tématem. Při předávce [`/konec`](../konec/) využije zapsané rozhodnutí.

@@ -114,7 +114,7 @@ Datum vyrob `date +%F` a hash `git rev-parse --short HEAD`, obojí příkazem:
 
 Do `docs/todo.md` patří drobné nálezy odložené jako úkol a vady mimo rozsah.
 
-**Opakující se třída chyby:** stejný typ nálezu se objevil už v dřívějším review (podle `docs/review.md` nebo historie PR)? U doloženého opakování uveď oba výskyty a navrhni nejjednodušší prevenci (test, lint, postup nebo pravidlo). Pokud dosud chybí a uživatel má co rozhodnout, ve verdiktu jednou připomeň `/knowledge` s konkrétním důvodem. Nespouštěj ho sám.
+**Opakující se třída chyby:** stejný typ nálezu se objevil už v dřívějším review (podle `docs/review.md` nebo historie PR)? U doloženého opakování přečti `${CLAUDE_PLUGIN_ROOT}/references/knowledge-policy.md` a uveď oba výskyty. Ověř, zda už náprava pokrývá příčinu, například regresním testem. Pokud prevence chybí a zbývá něco rozhodnout, ve verdiktu můžeš jednou nabídnout `/knowledge <téma>` s důvodem. Nic dalšího nespouštěj.
 
 ## 7. Verdikt
 

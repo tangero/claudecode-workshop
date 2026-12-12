@@ -128,9 +128,9 @@
     <dl>
       <dt>Kdy</dt><dd>Končíte práci, kontext je nad 60 %, nebo měníte téma.</dd>
       <dt>Jak</dt><dd><code>/konec</code>. Sporné věci s vámi probere po jedné.</dd>
-      <dt>Výsledek</dt><dd>Rozhodnutí a záludnosti v <code>docs/</code>, nahoře v <code>todo.md</code> sekce <b>Kde jsme skončili</b> (rozdělané, první krok, důsledky). Commit.</dd>
+      <dt>Výsledek</dt><dd>Předávka <b>Kde jsme skončili</b> v <code>todo.md</code> nebo dohodnutém souboru. Užitečná rozhodnutí a záludnosti na svém místě.</dd>
     </dl>
-    <div class="tip"><b>Tip:</b> kontroluje každý váš prompt. Končí větou „prompty N/N“. Když chybí, řekne co.</div>
+    <div class="tip"><b>Tip:</b> „prompty N/N“ zahrnuje i případy, kdy už chybu hlídá test a další pokyn by byl zbytečný.</div>
   </div>
 
   <div class="card" style="--c:var(--c2)">
@@ -141,7 +141,7 @@
       <dt>Jak</dt><dd><code>/pokracuj</code> nebo „kde jsme skončili?“</dd>
       <dt>Výsledek</dt><dd>Shrnutí do 8 řádků, ověřené proti gitu (nové commity, jiná větev?), a rovnou první krok.</dd>
     </dl>
-    <div class="tip"><b>Tip:</b> funguje i bez příkazu. <code>CLAUDE.md</code> Claudovi řekne, ať si předávku přečte sám.</div>
+    <div class="tip"><b>Tip:</b> odložený tip na <code>/knowledge</code> nejdřív ověří. Audit spouštíte sami.</div>
   </div>
 </div>
 
@@ -194,7 +194,7 @@
    └─ design.md · readers.md · inputs.md · …</div>
   <div class="rules">
     <ol>
-      <li><b>Co není v souboru, to neexistuje.</b> Konverzace se po /clear nebo kompaktaci ztratí.</li>
+      <li><b>Před /clear ověřte, že se předávka uložila.</b> Samotný chat se do další session nepřenese.</li>
       <li><b>Jedna session = jedno téma.</b> Nové téma nebo plný kontext? <code>/konec</code> → <code>/clear</code> → <code>/pokracuj</code>.</li>
       <li><b>Nejdřív oponentura, pak kód.</b> Přepsat odstavec je levnější než přepsat aplikaci.</li>
       <li><b>Review jednou, pořádně.</b> U opakované chyby zvažte nejprve test nebo lint.</li>

@@ -26,6 +26,6 @@ Po úspěšném `Edit` nebo `Write` v hlavní konverzaci připomene [`knowledge.
 
 Hook rozpozná název souboru. I změna komentáře proto může vyvolat tip. Změny přes terminál, Git nebo externí editor neuvidí. Audit spouštíte sami, až máte práci hotovou.
 
-Claude Code dostane krátkou zprávu pro uživatele (`systemMessage`). Hook nevolá model, nečte soubory projektu a nic nikam neodesílá. V `~/.claude/stav-kontextu/` založí prázdnou značku `<session>.knowledge`, aby tip ukázal nejvýš jednou za session. Bez možnosti uložit značku zůstane potichu.
+Claude Code dostane krátkou zprávu pro uživatele (`systemMessage`). V `additionalContext` předá Claudovi obecné téma, aby další příkaz tip neopakoval. Cestu k souboru ani jeho obsah do zpráv nevkládá. Hook nevolá model, nečte soubory projektu a nic nikam neodesílá. V `~/.claude/stav-kontextu/` založí prázdnou značku `<session>.knowledge`, aby tip ukázal nejvýš jednou za session. Bez možnosti uložit značku zůstane potichu.
 
-Chcete-li tipy vypnout, spusťte `WORKSHOP_KNOWLEDGE=0 claude`. Samotný skill můžete používat dál.
+Chcete-li vypnout tento automatický hook, spusťte `WORKSHOP_KNOWLEDGE=0 claude`. Samotný skill můžete používat dál.

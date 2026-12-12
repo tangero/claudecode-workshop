@@ -6,7 +6,8 @@ Nejnovější verze je nahoře. Uvítací hook po aktualizaci ukáže první sek
 
 - `/knowledge` pomůže vybrat správnou instrukci po opravě. Režimy `status`, `init`, `audit` a `simplify` pokryjí orientaci, začátek, kontrolu a zjednodušení.
 - Pro CLAUDE.md může nabídnout nástroje Anthropicu z volitelného pluginu `claude-md-management`. Pokud už výsledek máte, naváže na něj.
-- `/knowledge audit` porovná návody s projektem. Po vybraných změnách nasazení či databáze vám ho balík připomene nejvýš jednou za session. Tip vypnete pomocí `WORKSHOP_KNOWLEDGE=0`.
+- `/knowledge audit` porovná návody s projektem. Po vybraných změnách nasazení či databáze vám ho balík připomene nejvýš jednou za session. Automatický hook vypnete pomocí `WORKSHOP_KNOWLEDGE=0`.
+- `/konec` a `/knowledge` sdílejí pravidla pro ukládání znalostí. Soubory zůstávají na svém místě. Případný tip z předávky `/pokracuj` nejdřív ověří.
 
 ## 2026-11-02
 

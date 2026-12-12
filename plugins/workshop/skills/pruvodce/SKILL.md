@@ -35,30 +35,27 @@ nápad / PRD ──/oponentura──► stavba ──/codex-review──► merg
 
 - **`/oponentura`** použij, než začneš stavět. Napiš myšlenku nebo dej cestu k `docs/PRD.md`. Nezávislí oponenti najdou slabá místa, ty rozhodneš, co s nimi.
 - **`/codex-review`** použij před merge PR. Proběhne jedno kolo review, opravy a verdikt. Mergovat se bude až s tvým souhlasem.
-- **`/knowledge status`** ukáže mapu instrukcí. Pro kontrolu CLAUDE.md nabídni `/knowledge audit`, který umí zapojit volitelný skill Anthropicu `claude-md-improver`. Po opravě zkus `/knowledge`, pro zkrácení pokynů `/knowledge simplify`.
-- **`/konec`** použij na konci každé session. Uloží rozhodnutí, otevřené otázky a „kde jsme skončili“ do souborů projektu. Bez něj se to, co se řeklo jen v chatu, ztratí.
-- **`/pokracuj`** použij po `/clear` nebo na začátku další session. Postup na konci práce i při plném kontextu je vždy `/konec` → `/clear` → `/pokracuj`. Přečte předávku, ověří ji proti gitu a začne prvním krokem.
+- **`/knowledge`** je volitelný po opravě. Režimy `status`, `init`, `audit` a `simplify` ukážou mapu, navrhnou první pokyny, prověří je nebo zjednoduší. Audit umí nabídnout `claude-md-improver` od Anthropicu.
+- **`/konec`** připraví předávku a uloží důležitá rozhodnutí a otevřené otázky. Využívá stejná pravidla pro výběr znalostí jako `/knowledge`. Můžeš ho použít samostatně.
+- **`/pokracuj`** použij po `/clear` nebo na začátku další session. Po úspěšném uložení předávky platí i při plném kontextu `/konec` → `/clear` → `/pokracuj`. Přečte předávku, ověří ji proti gitu a začne prvním krokem.
 
 K tomu běží automaticky:
 
 - **statusline** dole v okně: model, složka, větev, zaplnění kontextu, odhad ceny podle API a limity předplatného,
 - **hlídač kontextu**: když se kontext plní (60 % a 80 %), Claude sám navrhne `/konec`,
+- **připomenutí znalostí** po vybraných změnách nasazení nebo databáze jednou za session nabídne `/knowledge audit`,
 - **bez-diffu**: po úpravě souboru uvidíš jen řádek `soubor · +12 −3`. Celý diff ukáže **ctrl+o**.
 
 ## 3. Projekt, ve kterém se právě pracuje
 
 Zjisti, co projekt má: `CLAUDE.md`, `.claude/CLAUDE.md` a `AGENTS.md` (alternativní vstupy), `docs/PRD.md`, `docs/PLAN.md`, `docs/todo.md`, `docs/decisions.md`, `docs/gotchas.md` a `git rev-parse --is-inside-work-tree`.
 
-- **Má kořenový CLAUDE.md a uvedené dokumenty v docs/:** řekni to jednou větou. Je-li v `docs/todo.md` sekce `## Kde jsme skončili`, nabídni `/pokracuj`.
-- **Projekt už má AGENTS.md nebo `.claude/CLAUDE.md`, ale chybí kořenový CLAUDE.md:** doporuč `/knowledge init` pro výběr jednoho vstupu. Nezakládej druhou kopii pokynů.
-- **Jinak něco chybí:** vypiš co a jednou otázkou přes `AskUserQuestion` nabídni, že založíš kostru. Volby:
-  - „Založit chybějící soubory (Doporučeno)“,
-  - „Jen CLAUDE.md a docs/todo.md“,
-  - „Nic nezakládat“.
+Respektuj místní názvy. Chybějící `docs/` u malého projektu je v pořádku. Pokud už existuje `## Kde jsme skončili`, dej přednost `/pokracuj`.
 
-  Kostra má jen nadpisy a jednu větu, co do souboru patří, žádný vymyšlený obsah. `CLAUDE.md` dostane sekce `# Projekt`, `# Příkazy`, `# Kde co je` a `# Pravidla`. Do `# Pravidla` přijde věta *„Na začátku session si přečti `docs/todo.md` → `## Kde jsme skončili` a navaž na první krok.“* Existující soubory nepřepisuj.
+- Před doporučením konkrétního režimu přečti `${CLAUDE_PLUGIN_ROOT}/references/knowledge-policy.md`. Chybí-li použitelný vstup a projekt potřebuje sdílené pokyny, doporuč `/knowledge init`. Při nejasném načítání více vstupů doporuč `/knowledge status`. Nekopíruj obsah `AGENTS.md` do `CLAUDE.md`.
+- Pokud chce uživatel připravit předávku nebo strukturu, nabídni přes `AskUserQuestion` jen chybějící soubor předávky, celou workshopovou kostru nebo ponechání současného stavu. Založ jen odsouhlasené soubory. Stačí nadpisy a věta, co kam patří. Existující soubory nepřepisuj. Nový `CLAUDE.md` může mít `# Projekt`, `# Příkazy`, `# Kde co je` a `# Pravidla`. Místo předávky v mapě uveď, pokud existuje a pomůže s orientací.
 - **Není to git repozitář:** řekni, že `/konec` pak necommituje a `/codex-review` nepůjde. Nabídni `git init`, ale neprováděj ho bez souhlasu.
 
 ## 4. Konec
 
-Jedna věta s doporučeným dalším krokem podle stavu projektu: `/oponentura` nad nápadem, `/pokracuj`, nebo rovnou práce. Připomeň, že `/pruvodce` jde kdykoli spustit znovu.
+Jedna věta s doporučeným dalším krokem podle stavu projektu. Pokud jsi už doporučil další krok, neopakuj ho. Připomeň, že `/pruvodce` jde kdykoli spustit znovu.

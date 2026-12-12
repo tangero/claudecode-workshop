@@ -6,21 +6,11 @@ allowed-tools: [Read, Write, Edit, Glob, Grep, Bash, AskUserQuestion]
 
 # /konec – předávka směny
 
-Session končí. Konverzace zmizí, zůstanou jen soubory. Tvoje práce: **všechno, co má příští session vědět, musí být v souborech projektu, a nic v nich nesmí tvrdit, co už neplatí.**
+Předej stav práce tak, aby další session po přečtení `## Kde jsme skončili` věděla, co je rozdělané, co z rozhodnutí plyne a jak začít. Na tu sekci navazuje `/pokracuj`.
 
-Měřítko úspěchu: příští session si přečte jedinou sekci `## Kde jsme skončili` v `docs/todo.md` a za minutu ví, na čem se dělalo, v jakém stavu to je, co je první krok a co z dnešních rozhodnutí plyne jinde. Konverzaci číst nemusí. Na tu sekci navazuje skill `/pokracuj`.
+**Prober každý prompt.** Poměr N/N vyjadřuje úplnost inventury. Trvalý zápis vybírej zvlášť. Nech v projektu platné informace, dohodnuté úkoly a skutečné otevřené otázky. Přiznej, co se nepodařilo ověřit nebo předat.
 
-Hotovo je, když:
-
-- `## Kde jsme skončili` je přepsaná podle dnešního stavu a `CLAUDE.md` na ni odkazuje,
-
-- každý prompt uživatele má v evidenci přidělený osud (poměr N/N),
-- každá otevřená otázka je buď rozhodnutá, nebo zapsaná jako otevřená,
-- nic, co session vyvrátila, nezůstalo v souborech jako platné,
-- je přiznáno, co skill neviděl,
-- má-li projekt git, je to commitnuté.
-
-## Struktura projektu
+## Příklad struktury projektu
 
 ```
 projekt/
@@ -33,7 +23,9 @@ projekt/
    └─ …              další soubory vypsané v CLAUDE.md pod # Kde co je
 ```
 
-Co kam patří: [`obligations.md`](obligations.md). Chybějící soubor nezakládej, jen ho uveď v závěru. Výjimkou je případ, kdy do něj jednoznačně patří obsah ze session, který nemá kam jinam.
+Přečti `${CLAUDE_SKILL_DIR}/obligations.md` a `${CLAUDE_PLUGIN_ROOT}/references/knowledge-policy.md`. Použij stejná pravidla jako `/knowledge` i tehdy, když ho uživatel nespustil. Neprováděj při předávce samostatný audit.
+
+Respektuj názvy a členění projektu. Pro předávku použij dohodnutý soubor, obvykle `docs/todo.md`. Pokud místo chybí, nabídni jediný soubor pro předávku. Bez souhlasu se založením ukaž předávku v chatu a upozorni, že po `/clear` nebude dostupná. Další soubory zakládej jen pro konkrétní potřebný obsah se souhlasem uživatele. Nepoužité části vzorové struktury nehlaš jako nedostatek.
 
 ## Rumsfeldova matice
 
@@ -41,7 +33,7 @@ Session projdeš pěti otázkami. Každá hledá jiný druh ztráty:
 
 | | Co to je | Riziko | Co s tím |
 |---|---|---|---|
-| **Známé známé** | rozhodnutí, pravidla a zjištění, která v session zazněla a všichni o nich ví | že se nezapsala, nebo jen jako holý závěr bez důvodu | zapsat i s důvodem a zamítnutými variantami |
+| **Známé známé** | rozhodnutí, pravidla a zjištění, která v session zazněla a všichni o nich ví | že se nezapsala, nebo jen jako holý závěr bez důvodu | prověřit podle společných pravidel, u důležitých voleb zachovat důvod a alternativy |
 | **Známé neznámé** | otázky, o kterých víme, že je nevíme | že se z nich v zápisu stane tvrzení | zapsat jako otevřené: co chybí, kdo nebo co to rozhodne, jaký krok to zjistí; rozhodnutí se o ně neopírá |
 | **Neznámé známé** | co v session padlo, ale nikdo si nevšiml, že to zakládá zápis: přeslechnutý bod z dlouhé odpovědi, neodpovězená otázka, hotový úkol pořád v todo, nový příkaz chybějící v CLAUDE.md | tiše se ztratí | dohledat (inventura promptů a kontrola soubor → session) a probrat |
 | **Mylně známé** | co soubory nebo konverzace tvrdí jako fakt, ale session to vyvrátila nebo to nikdo neověřil | příští session z toho vyjde jako z pravdy | opravit; **ověřit proti zdroji** (soubor, git, dokumentace, výstup příkazu), ne podle toho, jak si to pamatuješ z konverzace |
@@ -51,7 +43,7 @@ Mylně známé nezachytí čtení textu. Věta zapsaná sebejistě vypadá pravd
 
 ## Třídění nálezů
 
-O každém nálezu rozhoduje **nejhorší rozumný důsledek pro příští session**:
+V mezích schváleného rozsahu a po výběru podle společných pravidel rozhoduje **nejhorší rozumný důsledek pro příští session**:
 
 - **zapsat rovnou:** chybí nebo je nepravdivé a má jedinou správnou podobu;
 - **k rozhodnutí:** má víc obhajitelných podob a volba je na uživateli, nebo závisí na otevřené otázce;
@@ -77,8 +69,8 @@ Dlouhá fronta ředí pozornost. Na drobnosti se neptej.
    - `<session-id>` je adresář přímo nad `/scratchpad` v cestě ke scratchpadu ze systémového promptu.
    - Nebeř „nejnovější soubor“, nad projektem může běžet víc session.
 2. **Git:** `git rev-parse --is-inside-work-tree`. Bez gitu pokračuj a commit na konci vynech.
-3. **Cizí rozdělaná práce:** `git status --porcelain`. Tyhle soubory necommituj, pokud do nich sám nezapíšeš.
-4. **Přečti `CLAUDE.md`:** `# Kde co je` a `# Pravidla`.
+3. **Cizí rozdělaná práce:** `git status --porcelain`. U smíšených změn odděl vlastní části. Pokud je bezpečně neoddělíš, soubor vynech a uveď proč.
+4. **Zjisti místní zvyklosti.** Přečti mapu a pravidla v existujícím vstupu (`CLAUDE.md`, `.claude/CLAUDE.md` nebo `AGENTS.md`) a najdi místo předávky.
 
 ## 2. Přepis a inventura
 
@@ -103,6 +95,8 @@ Odložené výstupy (`tool-results/…`) otevři, když nesou čísla nebo výsl
 
 ## 3. Vytěžení podle matice
 
+Nejdřív v konverzaci nebo přepisu dohledávej i výsledky `/knowledge`, `/knowledge simplify`, oponentury, review a nástrojů Anthropicu. Ověř dotčená místa. Nezvracej dřívější volbu při kontrole chybějících zápisů. Neschválený návrh nepřepisuj do pravidel, úkolů ani otevřených otázek. Schválenou, ale neprovedenou práci zachyť jako rozdělanou.
+
 Projdi session a roztřiď, co najdeš:
 
 - **Známé známé:**
@@ -110,7 +104,7 @@ Projdi session a roztřiď, co najdeš:
   - pravidla a konvence,
   - odvedená práce,
   - vědomě odložené úkoly,
-  - záludnosti (→ `gotchas.md`),
+  - záludnosti s ověřeným řešením,
   - postřehy typu „ať se to neztratí“.
 - **Známé neznámé:** otevřené otázky. U každé zapiš, co chybí, kdo nebo co to rozhodne a jaký krok to zjistí.
 - **Neznámé známé:** asymetrie mezi tím, co zaznělo, a tím, na co se reagovalo:
@@ -144,11 +138,12 @@ Osudy:
 - **přebito** (uveď řádek, kde to padlo),
 - **otevřené** (zapsáno jako známé neznámé),
 - **k rozhodnutí,**
-- **bez zápisu** (dotaz, potvrzení).
+- **již vyřešeno** (uveď zdroj, třeba existující test nebo rozhodnutí),
+- **bez zápisu** (uveď důvod, třeba dotaz, jednorázová potíž, odmítnutí nebo jen návrh).
 
 Prázdný řádek je nehotová práce. Počet řádků musí sedět s počtem promptů.
 
-Pak u každého souboru z [`obligations.md`](obligations.md) polož při jednom čtení dvě otázky:
+Pak u každého relevantního existujícího souboru z [`obligations.md`](obligations.md) polož při jednom čtení dvě otázky:
 
 - **session → soubor:** je tu všechno, co sem ze session patří, a v platném znění?
 - **soubor → session:** co sem mělo přibýt, i když o tom nikdo nemluvil? Typicky odškrtnutí v `PLAN.md`, smazání hotového z `todo.md` nebo nový příkaz v `# Příkazy`. Tohle jsou neznámé známé.
@@ -178,26 +173,18 @@ Pak `AskUserQuestion` s `header` `Položka N/celkem`.
 
 | Odpověď | Kam |
 |---|---|
-| rozhodnutí | podle typu (`decisions.md`, `CLAUDE.md`…), i s důvodem |
+| rozhodnutí | podle společných pravidel, důvod zachovej u rozhodnutí |
 | „zatím nevíme“ | `docs/todo.md`, sekce `## Otevřené otázky`, ve tvaru: otázka · co chybí · jak se to zjistí |
 | „uděláme později“ | `docs/todo.md` s kontextem |
-| nezávazný nápad | `docs/todo.md`, sekce `## Nápady (nerozhodnuto)` |
+| nápad, který si uživatel přeje uchovat | `docs/todo.md`, sekce `## Nápady (nerozhodnuto)` |
 | bezpředmětné | nikam, jen do přehledu |
 
-Pak zapiš všechno:
-
-- **Chybějící zápis doplň v plné kvalitě:**
-  - rozhodnutí s důvodem a zamítnutými variantami,
-  - úkol s kontextem, ze kterého se dá navázat bez téhle session,
-  - pravidlo obecně, ne jako popis jednoho případu.
-- **Mylně známé oprav** přímo v textu. Nepřidávej opravu vedle staré věty.
-- Co si Claude během session uložil do auto memory a týká se projektu, přenes do `CLAUDE.md` nebo `docs/`.
-- Obecný poznatek mimo projekt nabídni do znalostní báze, ale jen pokud ji `CLAUDE.md` uvádí.
+Zapiš dohodnuté změny. U úkolu zachovej dost kontextu pro navázání. Oprav vyvrácenou větu přímo u zdroje, pokud to uživatel povolil. Návrh na test, skript, skill či hook při předávce neimplementuj. Pokud potřebné rozhodnutí nemá vlastní soubor, zachovej jeho důvod v dohodnutém místě nebo v předávce. Aktualizuj osudy v evidenci.
 
 ## 6. Kontrola, git, závěr
 
 1. **Přečti po sobě, cos zapsal.** Odkazy na soubory musí vést na existující soubory. Nic z toho, cos zapsal, nesmí odporovat jinému souboru.
-2. **Kde jsme skončili.** Úplně nahoru do `docs/todo.md` zapiš sekci `## Kde jsme skončili` a celou předchozí verzi nahraď. Je to předávka, ne deník. Datum vyrob `date +%F`, větev a commit přes `git branch --show-current` a `git rev-parse --short HEAD`. Z paměti je nepiš.
+2. **Kde jsme skončili.** Úplně nahoru do souboru předávky (obvykle `docs/todo.md`) zapiš sekci `## Kde jsme skončili` a celou předchozí verzi nahraď. Je to předávka, ne deník. Datum vyrob `date +%F`, větev a commit přes `git branch --show-current` a `git rev-parse --short HEAD`. Bez gitu nebo před prvním commitem nedostupná pole vynech. Hash je stav při psaní předávky.
 
    ```
    ## Kde jsme skončili
@@ -210,7 +197,7 @@ Pak zapiš všechno:
 
    **První krok příště:** <konkrétní akce nebo příkaz, kterým se začne; ne „pokračovat v práci“>
 
-   **Důsledky dnešních rozhodnutí:** <co se kvůli nim musí změnit jinde, co přestalo platit, na co si dát pozor; každé s odkazem na decisions.md / gotchas.md>
+   **Důsledky dnešních rozhodnutí:** <co se kvůli nim musí změnit jinde, co přestalo platit, na co si dát pozor; odkaž na platný zdroj, pokud existuje>
 
    **Čeká na uživatele:** <otevřené otázky a rozhodnutí, bez kterých se nedá pokračovat; jinak „nic“>
 
@@ -219,13 +206,18 @@ Pak zapiš všechno:
 
    Každá položka musí být srozumitelná člověku, který u session nebyl. Nepiš „ta úprava z dopoledne“, napiš, která a kde.
 
-   **Odkaz v `CLAUDE.md`:** chybí-li v `# Pravidla` věta *„Na začátku session si přečti `docs/todo.md` → `## Kde jsme skončili` a navaž na první krok.“*, doplň ji. Je to jednoznačný zápis, neptej se na něj. Díky tomu se navazuje i bez `/pokracuj`.
+   **Volitelný tip.** Pokud podle společných pravidel zbývá důvod pro `/knowledge`, připomeň ho jednou v přehledu. Vyžaduje-li řešení dosavadní konverzaci, přidej do tipu potřebný kontext, aby šel použít i po `/clear`. Při plném kontextu nebo potřebě delšího auditu místo toho přidej na konec předávky jediný řádek, například
+
+   > **Tip na příště:** CI už spouští `pnpm deploy`, návod v `docs/deploy.md` stále uvádí `publish`. Po migraci ověř i další kroky přes `/knowledge audit nasazení`.
+
+   Použij skutečný důkaz z projektu. Tip není úkol ani první krok. Starý tip nepřenášej automaticky. Pokud byla jediná chyba opravena, vynech ho. Zachovej existující funkční odkaz na předávku, nový pokyn do `CLAUDE.md` nevkládej automaticky.
 
 3. **Git:**
+   - respektuj omezení zápisu, commitu i odeslání od uživatele. Bez gitu nebo bez vlastních změn tento krok vynech,
    - commituj jmenované cesty, nikdy `git add -A`,
    - cizí rozdělanou práci vynech a pojmenuj,
-   - je-li remote, pushni,
-   - výsledek ověř přes `git status` a `git log origin/<větev>..HEAD`.
+   - je-li remote a odeslání je povolené, pushni,
+   - výsledek ověř přes `git status` a `git log -1`. Po odeslání porovnej i s cílovou větví na remote.
 4. **Přehled** (Markdown, ne blok kódu):
 
    **Pokrytí:** prompty N/N · přečteno X kB z Y kB
@@ -234,13 +226,14 @@ Pak zapiš všechno:
    **Neznámé známé – dohledáno:** <co by se ztratilo a jak se to vyřešilo>
    **Mylně známé – opraveno:** <co platilo, co platí, kde, nebo „žádné“>
    **Neznámé neznámé – meze běhu:** <z inventury s počty>
-   **Náměty:** <nejvýš tři, nebo nic>
-   **Chybějící soubory:** <nebo „žádné“>
+   **Náměty:** <nejvýš tři včetně případného tipu na `/knowledge`, nebo nic>
+   **Bez dalšího zápisu:** <stručně proč, např. již pokryto testem nebo záměrně vynecháno>
+   **Co se nepodařilo předat:** <konkrétně, nebo „nic“>
    **Git:** <commit · push / bez remote / bez gitu · cizí rozdělaná práce>
 
-5. **Poslední věta** je buď
-   - `Všechno ze session je zapsané – prompty N/N. Teď `/clear` a `/pokracuj`.`, nebo
-   - `Zapsané to není celé – chybí: <konkrétně>.`
+5. **Poslední věta** podle skutečného výsledku
+   - Při úplné uložené předávce a úplné inventuře „Všechny prompty jsou vypořádané – prompty N/N. Teď `/clear` a `/pokracuj`.“
+   - Při neúplné nebo neuložené předávce pojmenuj chybějící část a uveď skutečné pokrytí. Nedoporučuj `/clear`.
 
 ## Časté chyby
 

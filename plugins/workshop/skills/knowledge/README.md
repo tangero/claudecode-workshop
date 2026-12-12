@@ -35,6 +35,12 @@ U každého z nejvýš tří místních návrhů dostanete i způsob ověření 
 
 [Upozornění](../../hooks/README.md#kdy-se-ozve-knowledge) vám u vybraných změn příkaz připomene. Samotné spuštění je na vás.
 
+## Jak naváže /konec
+
+`/knowledge` i `/konec` postupují podle [společných pravidel](../../references/knowledge-policy.md). Po `/knowledge simplify` třeba zůstane jediný návod v `docs/deploy.md`. Při předávce `/konec` ověří výsledek a odstraněnou kopii do `CLAUDE.md` nevrátí. Stejně využije už provedenou opravu z nástroje Anthropicu.
+
+Návrh testu, který jste jen zvažovali, zůstane návrhem. Pokud jste se dohodli na jeho doplnění, `/konec` zachytí úkol. Když už test chybu pokrývá, odpadá další pravidlo. Důvod důležitého rozhodnutí si přesto může zasloužit vlastní záznam.
+
 ## Cvičení na tři minuty
 
 Nejdřív si tipněte, co byste zapsali do CLAUDE.md. Pak vložte do Claude Code celé zadání.
