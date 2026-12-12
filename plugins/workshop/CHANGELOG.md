@@ -4,7 +4,8 @@ Nejnovější verze je nahoře. Uvítací hook po aktualizaci ukáže první sek
 
 ## 2026-12-12
 
-- Po důležité opravě zkuste `/knowledge`. Navrhne, jak předejít stejné chybě. Dokumentaci upraví až po vašem výběru.
+- `/knowledge` pomůže vybrat správnou instrukci po opravě. Režimy `status`, `init`, `audit` a `simplify` pokryjí orientaci, začátek, kontrolu a zjednodušení.
+- Pro CLAUDE.md může nabídnout nástroje Anthropicu z volitelného pluginu `claude-md-management`. Pokud už výsledek máte, naváže na něj.
 - `/knowledge audit` porovná návody s projektem. Po vybraných změnách nasazení či databáze vám ho balík připomene nejvýš jednou za session. Tip vypnete pomocí `WORKSHOP_KNOWLEDGE=0`.
 
 ## 2026-11-02

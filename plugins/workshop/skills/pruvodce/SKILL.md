@@ -35,7 +35,7 @@ nápad / PRD ──/oponentura──► stavba ──/codex-review──► merg
 
 - **`/oponentura`** použij, než začneš stavět. Napiš myšlenku nebo dej cestu k `docs/PRD.md`. Nezávislí oponenti najdou slabá místa, ty rozhodneš, co s nimi.
 - **`/codex-review`** použij před merge PR. Proběhne jedno kolo review, opravy a verdikt. Mergovat se bude až s tvým souhlasem.
-- **`/knowledge`** po zajímavé opravě navrhne, jak předejít opakování. **`/knowledge audit`** porovná návody se stavem projektu. Při úpravě nasazení či migrace můžeš dostat tip. Audit spouštíš sám.
+- **`/knowledge status`** ukáže mapu instrukcí. Pro kontrolu CLAUDE.md nabídni `/knowledge audit`, který umí zapojit volitelný skill Anthropicu `claude-md-improver`. Po opravě zkus `/knowledge`, pro zkrácení pokynů `/knowledge simplify`.
 - **`/konec`** použij na konci každé session. Uloží rozhodnutí, otevřené otázky a „kde jsme skončili“ do souborů projektu. Bez něj se to, co se řeklo jen v chatu, ztratí.
 - **`/pokracuj`** použij po `/clear` nebo na začátku další session. Postup na konci práce i při plném kontextu je vždy `/konec` → `/clear` → `/pokracuj`. Přečte předávku, ověří ji proti gitu a začne prvním krokem.
 
@@ -47,10 +47,11 @@ K tomu běží automaticky:
 
 ## 3. Projekt, ve kterém se právě pracuje
 
-Zjisti, co projekt má: `CLAUDE.md`, `docs/PRD.md`, `docs/PLAN.md`, `docs/todo.md`, `docs/decisions.md`, `docs/gotchas.md` a `git rev-parse --is-inside-work-tree`.
+Zjisti, co projekt má: `CLAUDE.md`, `.claude/CLAUDE.md` a `AGENTS.md` (alternativní vstupy), `docs/PRD.md`, `docs/PLAN.md`, `docs/todo.md`, `docs/decisions.md`, `docs/gotchas.md` a `git rev-parse --is-inside-work-tree`.
 
-- **Má všechno:** řekni to jednou větou. Je-li v `docs/todo.md` sekce `## Kde jsme skončili`, nabídni `/pokracuj`.
-- **Něco chybí:** vypiš co a jednou otázkou přes `AskUserQuestion` nabídni, že založíš kostru. Volby:
+- **Má kořenový CLAUDE.md a uvedené dokumenty v docs/:** řekni to jednou větou. Je-li v `docs/todo.md` sekce `## Kde jsme skončili`, nabídni `/pokracuj`.
+- **Projekt už má AGENTS.md nebo `.claude/CLAUDE.md`, ale chybí kořenový CLAUDE.md:** doporuč `/knowledge init` pro výběr jednoho vstupu. Nezakládej druhou kopii pokynů.
+- **Jinak něco chybí:** vypiš co a jednou otázkou přes `AskUserQuestion` nabídni, že založíš kostru. Volby:
   - „Založit chybějící soubory (Doporučeno)“,
   - „Jen CLAUDE.md a docs/todo.md“,
   - „Nic nezakládat“.

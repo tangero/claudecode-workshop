@@ -44,11 +44,13 @@ Ručně: `claude plugin marketplace update claudecode-workshop`.
 | [`/pruvodce`](plugins/workshop/skills/pruvodce/) | po instalaci, nebo kdykoli nevíte jak dál | kostru `CLAUDE.md` a `docs/`, jen se souhlasem |
 | [`/oponentura`](plugins/workshop/skills/oponentura/) | před stavbou, nad PRD nebo myšlenkou | úpravy PRD, `decisions.md` (i zamítnuté námitky), otevřené otázky s testem v `todo.md` |
 | [`/codex-review`](plugins/workshop/skills/codex-review/) | před merge větve nebo PR | opravy na větvi, `docs/review.md` se zamítnutými nálezy, odložené věci v `todo.md` |
-| [`/knowledge`](plugins/workshop/skills/knowledge/) | po poučné opravě nebo při návratu k projektu (`/knowledge audit`) | nejvýš tři návrhy, změny dokumentace jen po výběru |
+| [`/knowledge`](plugins/workshop/skills/knowledge/) | když chcete zlepšit pokyny pro Clauda | nejvýš tři návrhy, změny dokumentace jen po výběru |
 | [`/konec`](plugins/workshop/skills/konec/) | na konci každé session | `## Kde jsme skončili` v `todo.md` + všechno rozhodnuté na svém místě |
 | [`/pokracuj`](plugins/workshop/skills/pokracuj/) | po `/clear` nebo druhý den | nic, jen ověří předávku a začne prvním krokem |
 
-Příkaz `/knowledge` je volitelný. Při opakované chybě navrhne, jestli pomůže test, oprava návodu nebo pravidlo pro agenta. Funguje i bez složky `docs/`. Pokud stejné jméno používá jiný skill, zadejte `/workshop:knowledge`.
+**Chcete zlepšit CLAUDE.md?** Začněte [nástroji Anthropicu](plugins/workshop/skills/knowledge/README.md#začněte-nástroji-anthropicu). Volitelný plugin `claude-md-management` nabízí skill `claude-md-improver` pro kontrolu existujících instrukcí a příkaz `/revise-claude-md` pro poučení z aktuální práce. Workshop ho sám neinstaluje.
+
+`/knowledge` pomáhá rozhodnout, co z doporučení v konkrétním projektu změnit. Zkuste `/knowledge status` pro mapu pokynů, `init` pro první návrh, `audit` pro kontrolu nebo `simplify` pro zjednodušení. Při kolizi názvů použijte `/workshop:knowledge`.
 
 V projektech s `CLAUDE.md` a `docs/` sdílejí příkazy záznamy o rozhodnutích a záludnostech. Při review používáme toto rozdělení nálezů:
 
